@@ -1,61 +1,50 @@
-# Prerequisites
-*.d
+# Private material and local instructions
+/.local/
+/simulator/
+/tests/
+/tools/
+.claude_ds/
+/AGENTS.md
+/*.[Pp]cb[Dd]oc
+/*.[Ss]ch[Dd]oc
+/\[SCH\]*.pdf
 
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
-
-# Precompiled Headers
-*.gch
-*.pch
-
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
-*.exe
-*.out
-*.app
-
-# MacOS desktop metadata files
-.DS_Store
-
-# Build files
+# ESP-IDF generates these from sdkconfig.defaults and dependencies.lock
+/sdkconfig
+/sdkconfig.old
+/managed_components/
 build/
 cmake-build-*/
-managed_components/
+compile_commands.json
 
-# PlatformIO
-.pio/
+# Simulator sessions, traces and build products
+trial-*.bin
+settings.bin
+*.raw
+*.log
+*.out
+*.elf
+*.map
+*.exe
+*.dll
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.d
+*.tmp
+*.bin
+!/firmware/Hat-18650C-V1.1_StickS3_CellScope_M5UserDemo_V1.0.bin
+*.zip
 
-# VSCode
+# Editor, Python and OS files
 .vscode/
+.idea/
 .cache/
-
-# Python virtual environment
-.venv/
-
-# Debug / Release files
-Debug/
-debug/
-Release/
-release/
-out/
-bin/
-obj/
-
 *.code-workspace
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
