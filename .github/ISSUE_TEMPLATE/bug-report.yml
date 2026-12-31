@@ -10,10 +10,11 @@ labels:
 body:
   - type: markdown
     attributes:
-      value: "Thank you for opening an issue on an M5Stack Arduino library repository.\n\
-      To improve the speed of resolution please review the following guidelines and common troubleshooting steps below before creating the issue:\n\
-      If you have any UIFLOW questions you can ask in the [special board](https://community.m5stack.com/category/5/uiflow), there will be many enthusiastic friends to help you.\n\
-      Do not use GitHub issues for troubleshooting projects and issues. Instead use the forums at https://community.m5stack.com to ask questions and troubleshoot why something isn't working as expected.  In many cases the problem is a common issue that you will more quickly receive help from the forum community.  GitHub issues are meant for known defects in the code.  If you don't know if there is a defect in the code then start with troubleshooting on the forum first."
+      value: |
+        Thank you for reporting a bug in the M5Stack CellScope UserDemo.
+        Please search this repository's issues for similar reports before submitting.
+        For setup and troubleshooting help, visit the [M5Stack community](https://community.m5stack.com/).
+        For UIFlow questions, use the [UIFlow board](https://community.m5stack.com/category/5/uiflow).
   - type: textarea
     id: description
     attributes:
@@ -27,10 +28,9 @@ body:
       label: To reproduce
       description: Provide the specific set of steps we can follow to reproduce the problem.
       placeholder: |
-        1. In this environment...
-        2. With this config...
-        3. Run '...'
-        4. See error...
+        1. Describe the USB connections and SW2 position.
+        2. List the selected screen, orientation and charging settings.
+        3. Describe the button presses and what happened.
     validations:
       required: true
   - type: textarea
@@ -51,23 +51,21 @@ body:
     id: information
     attributes:
       label: Environment
-      description: |
-       If applicable, add screenshots to help explain your problem.
-        examples:
-          - **OS**: Ubuntu 20.04
-          - **IDE & IDE Version**: Arduino 1.8.19 Or Platform IO v2.5.0
-          - **Repository Version**: 0.4.0
+      description: Include the firmware version and hardware details. For build issues, include the ESP-IDF version and host OS.
       value: |
-        - OS:
-        - IDE &IDE Version:
-        - Repository Version:
+        - CellScope version or commit:
+        - ESP-IDF version (idf.py --version):
+        - Host OS:
+        - Board and revision (e.g. StickS3 K150):
+        - HAT and revision (e.g. HAT 18650C V1.1 U080-V11):
+        - Cell voltage and rated capacity:
     validations:
       required: false
   - type: textarea
     id: additional
     attributes:
       label: Additional context
-      description: Add any additional information here.
+      description: Include relevant fault codes, serial logs or build output.
     validations:
       required: false
   - type: checkboxes
@@ -76,7 +74,7 @@ body:
       label: Issue checklist
       description: Please double-check that you have done each of the following things before submitting the issue.
       options:
-        - label: I searched for previous reports in [the issue tracker](https://github.com/m5stack/M5Stack/issues?q=)
+        - label: I searched this repository's issues for previous reports
           required: true
         - label: My report contains all necessary details
           required: true

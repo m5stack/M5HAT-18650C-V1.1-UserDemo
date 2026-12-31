@@ -1,0 +1,33 @@
+name: ESP-IDF Build Check
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  firmware:
+    runs-on: [self-hosted, Linux, X64]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build CellScope firmware
+        shell: bash
+        run: |
+          # Keep container-owned build files out of the shared runner workspace.
+          set -eo pipefail
+          git archive --format=tar HEAD | docker run --rm -i --workdir /project espressif/idf:v5.5.4 bash -ec '
+            tar -xf -
+            idf.py build
+            test -s build/CellScope.bin
+          '
